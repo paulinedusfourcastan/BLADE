@@ -84,7 +84,7 @@ The BLADE procedure consists of four main steps:
 
 This example illustrates the application of BLADE to simulated data involving both mean and structural changes.
 
-### Data generation and preprocessing
+### Data generation 
 
 The simulated dataset consists of 60 control observations and 40 treated observations, with 20 observed variables and four latent factors.
 
@@ -107,23 +107,63 @@ X1 <- sim$X1
 X2 <- sim$X2
 ```
 
-```r
-prep <- preprocessing(
-  X1 = X1,
-  X2 = X2
-)
-
-Y1 <- prep$Y1
-Y2 <- prep$Y2
-Rot <- prep$Rot
-```
-
 ### Model estimation
 
-### Visualization of the estimated loading matrices
+BLADE is applied to the simulated data using the `fit_blade()` function.
 
-### Detection of mean changes
+The maximum number of latent factors is set to 10, and changes are detected using 95% posterior credible intervals.
 
-### Detection of structural changes
+```r
+results <- fit_blade(
+  X1 = X1,
+  X2 = X2,
+  q = 10,
+  level = 0.95,
+  deltaW_type = "direct"
+)
+```
 
-### Performance evaluation
+The function performs the complete BLADE procedure, including data preprocessing, estimation of the control and treated group models, posterior post-processing, and change detection.
+
+The posterior results for both groups can be accessed as follows:
+
+```r
+post_c <- results$control$posterior
+post_t <- results$treated$posterior
+```
+
+### Change detection
+
+BLADE identifies variables affected by changes in mean levels, latent structures, or both.
+
+The variable-level detection results can be accessed using:
+
+```r
+results$detection$variables
+```
+
+For each observed variable, the output indicates whether a change is detected in the mean component, the loading component, or both.
+
+The indices of the detected variables can be obtained using:
+
+```r
+results$detection$selected_vars
+```
+
+### Visualization
+
+The repository provides visualization functions to explore the estimated loading matrices and the posterior distributions of mean and structural changes.
+
+#### Loading matrices
+
+Heatmaps are used to visualize the estimated latent structures of the control and treated groups.
+
+#### Mean changes
+
+Posterior means and 95% credible intervals are displayed for each element of the mean deviation vector.
+
+#### Structural changes
+
+Posterior means and 95% credible intervals are displayed for each element of the loading deviation matrix.
+
+
