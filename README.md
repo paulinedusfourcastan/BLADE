@@ -14,4 +14,11 @@ BLADE allows for the identification of:
 
 This repository contains the R and Stan code implementing BLADE.
 
+## Repository structure
 
+- README.R : main file, contains an application of BLADE approach.
+- BLADE.Rproj : the project to open with Rstudio
+- R/ : contains R functions for model estimation, posterior post-processing, change detection and visualization
+- stan/ : contains stan models for the control and treated groups
+- simulations/ : contains data generation, simulation studies and performance evaluation
+- results/ : contains precomputed simulation results
