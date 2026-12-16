@@ -22,3 +22,71 @@ This repository contains the R and Stan code implementing BLADE.
 - stan/ : contains stan models for the control and treated groups
 - simulations/ : contains data generation, simulation studies and performance evaluation
 - results/ : contains precomputed simulation results
+
+## Software requirements
+
+BLADE is implemented in R 4.5.0 using Stan through the `cmdstanr` interface.
+
+### Packages
+
+```r
+library(cmdstanr)
+library(posterior)
+library(relabeLoadings)
+library(clue)
+library(ggplot2)
+library(patchwork)
+```
+
+### Software versions
+
+The following software and package versions were used:
+
+| Software / Package | Version |
+|:-------------------|:--------|
+| R                  | 4.5.0 |
+| CmdStan            | 2.38.0 |
+| cmdstanr           | 0.9.0.9000 |
+| posterior          | 1.7.0 |
+| relabeLoadings     | 1.0 |
+| clue               | 0.3-68 |
+| ggplot2            | 4.0.3 |
+| patchwork          | 1.3.2 |
+
+Installation instructions are provided in `README.R`.
+
+## Getting started
+
+Download or clone this repository and open `BLADE.Rproj` in RStudio. Detailed instructions for installing the required packages and implementing BLADE are provided in [README.R](README.R).
+
+### Input data
+
+BLADE requires two numerical matrices:
+
+- `X1`: observed data from the control group.
+- `X2`: observed data from the treated group.
+
+Rows correspond to observations and columns correspond to observed variables. Both matrices must contain the same variables in the same order, but the number of observations may differ between groups.
+
+### Implementation of BLADE
+
+Load the R functions provided in the repository:
+
+```r
+source("R/preprocessing.R")
+source("R/posterior_utils.R")
+source("R/fit_control.R")
+source("R/postprocess_control.R")
+source("R/fit_treated.R")
+source("R/postprocess_treated.R")
+source("R/detect_changes.R")
+source("R/fit_blade.R")
+source("R/visualization.R")
+```
+
+The BLADE procedure consists of four main steps:
+
+1. Data preprocessing using the control group as a reference.
+2. Estimation of the control group model.
+3. Estimation of the treated group model through deviations from the reference parameters.
+4. Posterior post-processing and detection of mean and structural changes.
