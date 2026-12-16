@@ -16,8 +16,6 @@ This repository contains the R and Stan code implementing BLADE.
 
 ## Repository structure
 
-- README.R : main file, contains an application of BLADE approach.
-- BLADE.Rproj : the project to open with Rstudio
 - R/ : contains R functions for model estimation, posterior post-processing, change detection and visualization
 - stan/ : contains stan models for the control and treated groups
 - simulations/ : contains data generation, simulation studies and performance evaluation
@@ -53,11 +51,9 @@ The following software and package versions were used:
 | ggplot2            | 4.0.3 |
 | patchwork          | 1.3.2 |
 
-Installation instructions are provided in `README.R`.
-
 ## Getting started
 
-Download or clone this repository and open `BLADE.Rproj` in RStudio. Detailed instructions for installing the required packages and implementing BLADE are provided in [README.R](README.R).
+Download or clone this repository and set the working directory in R to the root directory of the repository.
 
 Load the R functions provided in the repository:
 
