@@ -25,7 +25,7 @@ This repository contains the R and Stan code implementing BLADE.
 
 ## Software requirements
 
-BLADE is implemented in R 4.5.0 using Stan through the `cmdstanr` interface.
+BLADE is implemented in R 4.5.0.
 
 ### Packages
 
@@ -59,17 +59,6 @@ Installation instructions are provided in `README.R`.
 
 Download or clone this repository and open `BLADE.Rproj` in RStudio. Detailed instructions for installing the required packages and implementing BLADE are provided in [README.R](README.R).
 
-### Input data
-
-BLADE requires two numerical matrices:
-
-- `X1`: observed data from the control group.
-- `X2`: observed data from the treated group.
-
-Rows correspond to observations and columns correspond to observed variables. Both matrices must contain the same variables in the same order, but the number of observations may differ between groups.
-
-### Implementation of BLADE
-
 Load the R functions provided in the repository:
 
 ```r
@@ -90,3 +79,51 @@ The BLADE procedure consists of four main steps:
 2. Estimation of the control group model.
 3. Estimation of the treated group model through deviations from the reference parameters.
 4. Posterior post-processing and detection of mean and structural changes.
+
+## Example of application
+
+This example illustrates the application of BLADE to simulated data involving both mean and structural changes.
+
+### Data generation and preprocessing
+
+The simulated dataset consists of 60 control observations and 40 treated observations, with 20 observed variables and four latent factors.
+
+Four changes in mean levels and two changes in loading coefficients are introduced in the treated group.
+
+```r
+source("simulations/generate_data.R")
+
+sim <- gen_simu(
+  r = 1,
+  scenario = 1,
+  n1 = 60,
+  n2 = 40,
+  base_seed = 12343,
+  sigma_eps = 0.1,
+  sd_load = 0.5
+)
+
+X1 <- sim$X1
+X2 <- sim$X2
+```
+
+```r
+prep <- preprocessing(
+  X1 = X1,
+  X2 = X2
+)
+
+Y1 <- prep$Y1
+Y2 <- prep$Y2
+Rot <- prep$Rot
+```
+
+### Model estimation
+
+### Visualization of the estimated loading matrices
+
+### Detection of mean changes
+
+### Detection of structural changes
+
+### Performance evaluation
