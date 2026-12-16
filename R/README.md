@@ -1,8 +1,4 @@
-# R functions
-
-This directory contains the R functions implementing BLADE, from data preprocessing to posterior inference, change detection and visualization.
-
-## File description
+# File description
 
 | File | Description |
 |:-----|:------------|
