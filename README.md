@@ -94,7 +94,7 @@ sim <- gen_simu(
   scenario = 1,
   n1 = 60,
   n2 = 40,
-  base_seed = 12343,
+  base_seed = 12243,
   sigma_eps = 0.1,
   sd_load = 0.5
 )
@@ -103,29 +103,68 @@ X1 <- sim$X1
 X2 <- sim$X2
 ```
 
-### Model estimation
+### Data preprocessing 
 
-BLADE is applied to the simulated data using the `fit_blade()` function.
-
-The maximum number of latent factors is set to 10, and changes are detected using 95% posterior credible intervals.
+Both groups are standardized using the means and standard deviations of the control group. A common rotation matrix is computed from the standardized control data.
 
 ```r
-results <- fit_blade(
-  X1 = X1,
-  X2 = X2,
-  q = 10,
-  level = 0.95,
-  deltaW_type = "direct"
-)
+prep <- preprocessing(X1, X2)
+
+Y1 <- prep$Y1
+Y2 <- prep$Y2
+Rot <- prep$Rot
 ```
 
-The function performs the complete BLADE procedure, including data preprocessing, estimation of the control and treated group models, posterior post-processing, and change detection.
+### Control group estimation
 
-The posterior results for both groups can be accessed as follows:
+The latent factor model is first fitted to the control group.
 
 ```r
-post_c <- results$control$posterior
-post_t <- results$treated$posterior
+q_max <- 10
+fit_c <- fit_control(
+  Y1 = Y1,
+  Rot = Rot,
+  q = q_max
+)
+# fit_c$save_object(file = file.path(output_dir, "fit_control.rds"))
+```
+#### Control group posterior post-processing
+
+Posterior draws are extracted and processed to obtain posterior summaries of the model parameters and construct the reference parameters used in the treated group model.
+
+```r
+post_c <- postprocess_control(
+  fit = fit_c,
+  prep = prep,
+  q = q_max
+)
+# saveRDS(post_c, file = file.path(output_dir, "post_control.rds"))
+```
+
+### Treated group estimation
+
+The treated group model is fitted conditionally on the reference parameters obtained from the control group. 
+
+```r
+fit_t <- fit_treated(
+  Y2 = Y2,
+  Rot = Rot,
+  U0 = post_c$reference$U0,
+  L0_diag = post_c$reference$L0_diag,
+  L0_offdiag = post_c$reference$L0_offdiag,
+  q = q_max
+)
+# fit_t$save_object(file = file.path(output_dir, "fit_treated.rds"))
+```
+#### Treated group posterior post-processing
+
+```r
+post_t <- postprocess_treated(
+  fit = fit_t,
+  prep = prep,
+  control = post_c
+)
+# saveRDS(post_t, file = file.path(output_dir, "post_treated.rds"))
 ```
 
 ### Change detection
