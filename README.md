@@ -65,8 +65,10 @@ source("R/postprocess_control.R")
 source("R/fit_treated.R")
 source("R/postprocess_treated.R")
 source("R/detect_changes.R")
-source("R/fit_blade.R")
 source("R/visualization.R")
+
+source("simulations/generate_data.R")
+source("simulations/evaluate_performance.R")
 ```
 
 The BLADE procedure consists of four main steps:
