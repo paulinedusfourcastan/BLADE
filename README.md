@@ -144,7 +144,7 @@ post_c <- postprocess_control(
 ```
 
 <p align="center">
-  <img src="results/scenario1/loadings_control.pdf" width="600">
+  <img src="results/scenario1/estim_control_loadings.png" width="600">
   <br>
   <em>Figure 1. Estimated loading matrix for the control group
   under Scenario 1.</em>
