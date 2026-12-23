@@ -143,6 +143,13 @@ post_c <- postprocess_control(
 # saveRDS(post_c, file = file.path(output_dir, "post_control.rds"))
 ```
 
+<p align="center">
+  <img src="results/scenario1/loadings_control.png" width="600">
+  <br>
+  <em>Figure 1. Estimated loading matrix for the control group
+  under Scenario 1.</em>
+</p>
+
 ### Treated group estimation
 
 The treated group model is fitted conditionally on the reference parameters obtained from the control group. 
