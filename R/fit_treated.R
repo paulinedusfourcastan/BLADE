@@ -174,6 +174,8 @@ fit_treated <- function(
   # ------------------------------------------------------------
   
   # Default initial values
+  if (is.null(tau_global_init)) {tau_global_init <- tau0_global}
+    
   if (is.null(tau_local_init)) {tau_local_init <- tau0_local}
   
   if (is.null(lambda_init)) {lambda_init <- rep(1, noff + q)}
