@@ -10,7 +10,6 @@
 | `fit_treated.R` | Bayesian estimation of the treated group model. |
 | `postprocess_treated.R` | Posterior post-processing of the treated group and extraction of mean and loading deviations. |
 | `detect_changes.R` | Detection of mean and structural changes using posterior credible intervals. |
-| `fit_blade.R` | Main function implementing the complete BLADE procedure. |
 | `visualization.R` | Visualization of mean loading matrices, and posterior deviations. |
 
 
