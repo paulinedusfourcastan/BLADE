@@ -65,6 +65,7 @@ source("R/postprocess_control.R")
 source("R/fit_treated.R")
 source("R/postprocess_treated.R")
 source("R/detect_changes.R")
+source("R/initialization.R")
 source("R/visualization.R")
 
 source("simulations/generate_data.R")
