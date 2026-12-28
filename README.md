@@ -1,4 +1,4 @@
-# BLADE: A Bayesian Latent factor Analysis for Detection of changEs in means and latent structures in comparative trials
+# BLADE: A Bayesian Latent factor Analysis for DEtection of changes in means and latent structures in comparative trials
 
 **Authors : Pauline Dusfour-Castan, Bénédicte Fontez, Elsa Ballini, Patrice Loisel** 
 
