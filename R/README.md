@@ -4,6 +4,7 @@
 |:-----|:------------|
 | `preprocessing.R` | Data centering and scaling using the control group as a reference, and computation of the rotation matrix. |
 | `posterior_utils.R` | Utility functions for posterior draw extraction, factor rotation, alignment and reordering. |
+| `initialization.R` | Initialization for control group. |
 | `fit_control.R` | Bayesian estimation of the control group model. |
 | `postprocess_control.R` | Posterior post-processing of the control group and extraction of reference parameters. |
 | `fit_treated.R` | Bayesian estimation of the treated group model. |
